@@ -1,1 +1,1134 @@
-The full HTML content from the provided Rust Workshop.html file is now committed. See the repository for the complete self-contained workshop.
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A hands-on Rust programming course in 16 lessons. Build a playlist CLI, practice Rust syntax and check your understanding offline.">
+<title>Rust Workshop</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#fffefa;--nav:#f7f6f0;--ink:#222320;--muted:#646660;--quiet:#787971;--line:#e5e3d9;--hover:#eeede6;--rust:#b63d14;--accent:#ee5a23;--peach:#ffe9da;--green:#18724f;--mint:#e4f5ea;--bad:#a63224;--rose:#fff0e8;--code:#20242b;--side:286px;--mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace;--font:"Segoe UI Variable Text","Segoe UI",Arial,sans-serif}
+:root.dark{color-scheme:dark;--paper:#1c1d1e;--nav:#17181a;--ink:#f6f3ea;--muted:#bcbdb9;--quiet:#abaeaa;--line:#37393b;--hover:#2a2c2d;--rust:#ff976c;--accent:#fa7443;--peach:#452b21;--green:#7ed6a7;--mint:#1d392f;--bad:#ffa694;--rose:#452826;--code:#121519}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+::selection{background:#ffcaaa;color:#27211b}
+button,input{font:inherit;color:inherit}
+button,summary,a{touch-action:manipulation}
+button{background:none;border:0;display:inline-flex;gap:9px;align-items:center;justify-content:center;cursor:pointer;padding:0;font-weight:600;border-radius:8px;line-height:1.4;text-align:left}
+button:disabled{cursor:default;opacity:.45}
+a{color:var(--rust);text-underline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #5690d9;outline-offset:2px}
+svg{display:block;flex:none}
+.icon{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[data-icon]{display:inline-grid;place-items:center}
+.skip{position:fixed;left:12px;top:-100px;z-index:20;padding:12px;background:var(--paper)}
+.skip:focus{top:12px}
+#sidebar{background:var(--nav);position:fixed;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;z-index:6;border-right:1px solid var(--line)}
+.page{margin-left:var(--side)}
+body.fold #sidebar{display:none}
+body.fold .page{margin-left:0}
+#scrim,.mobile{display:none}
+.brand{display:flex;align-items:center;gap:10px;min-height:80px;padding:0 24px;font-size:21px;letter-spacing:-.75px;font-weight:750}
+.brand>svg{width:35px;color:var(--accent)}
+.progress{padding:10px 25px 24px;border-bottom:1px solid var(--line)}
+.progress>div{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:11px}
+.progress strong{font-weight:600}
+#progressText{font:12px var(--mono);color:var(--muted)}
+progress{display:block;width:100%;height:6px;background:var(--line);border:0;border-radius:6px;overflow:hidden;accent-color:var(--accent)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--accent);border-radius:5px}
+progress::-moz-progress-bar{background:var(--accent)}
+#outline{padding:1px 14px 23px;flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.group{padding-top:22px}
+.groupHead{padding:0 11px;margin-bottom:7px;display:flex;width:100%;justify-content:flex-start;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;font-size:11px;color:var(--muted);height:24px}
+.groupHead:hover{color:var(--ink)}
+.groupHead .icon{margin-left:auto;width:15px}
+.collapsed .groupHead .icon{transform:rotate(-90deg)}
+.collapsed .links{display:none}
+.lesson{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);border-radius:8px;padding:10px 11px;font-size:14px;line-height:1.4;font-weight:450;margin:2px 0}
+.lesson:hover,.sq:hover,.asideFoot button:hover,.cheat:hover,.result:hover{background:var(--hover)}
+.lesson[aria-current]{background:var(--peach);color:var(--rust);font-weight:650}
+.dot{display:grid;place-items:center;border:1.5px solid #aaa99e;border-radius:50%;width:15px;height:15px;flex:none}
+.lesson[aria-current] .dot{border-color:var(--accent);border-width:2px}
+.lesson[aria-current] .dot:empty:after{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.lesson .dot.done,.lesson[aria-current] .dot.done{background:var(--green);border:0;color:var(--paper)}
+.dot .icon{width:11px;height:11px;stroke-width:3}
+.asideFoot{border-top:1px solid var(--line);padding:13px 14px}
+.asideFoot button{padding:10px 11px;font-size:14px;color:var(--muted);width:100%;justify-content:flex-start}
+.asideFoot .icon{width:17px}
+.asideFoot span:last-child{margin-left:auto}
+header,.crumb,.tools{display:flex;align-items:center}
+header{border-bottom:1px solid var(--line);height:66px;padding:0 clamp(19px,3vw,52px);justify-content:space-between;background:var(--paper);font-size:14px}
+.crumb,.tools{gap:10px}
+.crumb{color:var(--muted)}
+.crumb b{font-weight:600;color:var(--ink)}
+.trail .icon{width:14px}
+.divider{width:1px;height:19px;background:var(--line);margin:0 5px}
+.sq{width:36px;height:36px;flex:none;color:var(--ink)}
+.cheat{padding:7px 11px;border:1px solid var(--line);font-size:13px}
+.cheat svg{width:16px}
+main{width:min(86%,898px);margin:auto;padding-bottom:75px;outline:none}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:250px;padding:26px 0 27px;border-bottom:1px solid var(--line)}
+.heroText{flex:1;min-width:0;padding:12px 0}
+.hero>svg{width:36%;max-width:326px;overflow:visible}
+.meta{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:500;font-size:13px}
+.meta b,.kicker{font:700 12px/1.5 var(--mono);text-transform:uppercase;color:var(--rust);letter-spacing:1.25px}
+.meta .icon{width:15px;height:15px}
+.meta i{width:3px;height:3px;background:var(--quiet);border-radius:50%}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,4.15vw,59px);line-height:1.1;letter-spacing:-.05em;font-weight:750;margin:12px 0 14px;text-wrap:balance}
+h1.long{font-size:clamp(32px,3.5vw,49px)}
+.hero p{max-width:510px;color:var(--muted);font-size:18px;line-height:1.55;text-wrap:pretty}
+h2{font-size:26px;line-height:1.3;letter-spacing:-.7px;margin-bottom:12px;font-weight:700}
+h3{font-size:19px;letter-spacing:-.35px;line-height:1.4}
+p{text-wrap:pretty}
+section{padding-top:33px}
+section>p{max-width:810px}
+code,pre,input.answer{font-family:var(--mono)}
+:not(pre)>code{font-size:.91em;padding:2px 5px;background:var(--hover);border-radius:4px;overflow-wrap:anywhere}
+.codebox{margin:20px 0 0;background:var(--code);border-radius:13px;color:#f4f4f3;overflow:hidden;box-shadow:0 2px 4px #0000000b}
+.codebar,.outputTop,.codeButtons{display:flex;align-items:center}
+.codebar{background:#ffffff06;border-bottom:1px solid #ffffff17;min-height:45px;justify-content:space-between;padding:0 15px 0 21px;gap:10px}
+.file{display:flex;gap:9px;align-items:center;color:#e0e1e4;font:13px var(--mono)}
+.file svg{color:#ff9060;width:17px;height:17px}
+.codeButtons{gap:6px}
+.codebar button,.outputTop,.exampleToggle{color:#d9dce2;font:500 12px var(--font);padding:6px 9px;gap:6px;border-radius:6px}
+.codebar button:hover,.exampleToggle:hover{background:#ffffff19}
+.codebar button .icon,.exampleToggle .icon{height:15px;width:15px}
+pre{font-size:15px;line-height:1.75;margin:0;padding:19px 22px;overflow-x:auto;tab-size:4;scrollbar-width:thin;scrollbar-color:#666a72 transparent}
+pre code{display:block;min-width:max-content}
+.ln{user-select:none;display:inline-block;width:32px;color:#8d959f;font-size:13px;font-style:normal}
+.kw{color:#f3a0c1}.str{color:#badd9b}.func{color:#87c8ff}.macro{color:#ffba7d}.num{color:#dbb9ff}.note{color:#a3adb7}
+.output{border-top:1px solid #ffffff1f;padding:13px 21px 15px;background:#090e141f}
+.outputTop{color:#a9b4bd;text-transform:uppercase;letter-spacing:1.2px;font:600 11px var(--mono);padding:0;justify-content:space-between}
+.outputTop span{display:flex;align-items:center;gap:7px}
+.outputTop span .icon{color:#89dbaa;width:15px;height:15px}
+.output pre{padding:7px 0 0;color:#e3e8e6;line-height:1.55;font-size:14px}
+.explain{display:grid;gap:17px;margin:0}
+.explain div{display:grid;grid-template-columns:175px 1fr;gap:20px;align-items:baseline}
+.explain dt{font-weight:650}
+.explain dd{margin:0;color:var(--muted)}
+.explain dt code{background:var(--peach);color:var(--rust);font-weight:600}
+.setupLine a{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-weight:500;text-decoration:none}.setupLine a:hover{color:var(--rust);text-decoration:underline}.setupLine a svg{height:15px;width:15px}.setupLine{margin-top:15px;display:flex;justify-content:space-between;align-items:center;gap:18px;font-size:14px;color:var(--muted)}
+.link{color:var(--rust);font-size:14px;gap:6px}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+.link .icon{width:16px}
+.divided{border-top:1px solid var(--line);margin-top:36px}
+.activity{margin-top:30px;border:1px solid var(--line);border-radius:14px;padding:25px 27px;background:var(--nav)}
+.activity h2,.divided h2{display:flex;align-items:center;gap:10px;font-size:23px}
+.activity h2 svg,.divided h2 svg{color:var(--rust);width:22px;height:22px}
+.gap{margin:16px 0;background:var(--code);color:white;border-radius:9px}
+.blank{color:#ffb391;border-bottom:2px dashed #ff9163;padding:0 5px;background:#ff7b3d1a}
+form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input{min-width:0;font-size:15px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 13px}
+.answer{width:100px;flex:1;max-width:280px}
+.action,.secondary{font-size:14px;font-weight:600;border-radius:8px;padding:11px 17px;min-height:43px}
+.action{background:#c74517;color:white}
+.action:hover{background:#a7350c}
+.secondary{border:1px solid var(--line);background:var(--paper)}
+.secondary:hover,.choice:hover{border-color:var(--quiet)}
+.feedback{font-size:15px;margin-top:16px;padding:11px 15px;border-radius:8px}
+.feedback:empty{display:none}
+.pass{color:var(--green);background:var(--mint)}
+.fail{color:var(--bad);background:var(--rose)}
+.hint{color:var(--muted);background:var(--hover)}
+.hintBtn{padding:9px 10px}
+details{margin-top:15px}
+summary{color:var(--rust);cursor:pointer;font-weight:600;font-size:15px}
+.choices{display:grid;gap:9px;margin-top:16px}
+.choice{background:var(--paper);padding:12px 15px;border:1px solid var(--line);font-size:15px;justify-content:flex-start;gap:13px;font-weight:500}
+.choice span{font:13px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:5px;display:grid;place-items:center;width:25px;height:25px;flex:none}
+.choice.pass,.choice.fail{border-color:currentColor}
+.choice.pass{background:var(--mint)}.choice.fail{background:var(--rose)}
+.foot{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;padding-top:25px}
+.foot>div{display:flex;gap:10px;flex-wrap:wrap}
+.finished{margin-top:24px;padding:20px;background:var(--mint);color:var(--green);border-radius:10px}
+.finished button{margin-top:12px}
+dialog{background:var(--paper);color:var(--ink);border:none;border-radius:17px;width:min(650px,94vw);max-height:88dvh;padding:0;box-shadow:0 26px 80px #0003;overscroll-behavior:contain}
+dialog::backdrop,#scrim{background:#16171466;backdrop-filter:blur(3px)}
+.dialogHead{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:var(--paper);padding:15px 22px 15px 26px;border-bottom:1px solid var(--line);z-index:1}
+.dialogHead h2{font-size:22px;margin:0}
+#dialogBody{padding:23px 26px 30px;font-size:15px}
+#dialogBody h3{margin:21px 0 7px}
+#dialogBody h3:first-child{margin-top:0}
+#dialogBody p+p{margin-top:10px}
+#dialogBody .codebox{margin:12px 0 16px}
+#dialogBody pre{font-size:14px}
+#search{width:100%;margin-bottom:13px}
+.result{width:100%;justify-content:flex-start;padding:10px 9px;font-size:15px}
+.result span{font:13px var(--mono);color:var(--rust)}
+#toast{position:fixed;z-index:10;bottom:20px;left:50%;transform:translateX(-50%);color:var(--paper);background:var(--ink);border-radius:9px;padding:10px 17px;font-size:14px;box-shadow:0 3px 18px #0002;pointer-events:none}
+#toast:empty{display:none}
+@media(max-width:1120px){:root{--side:260px}main{width:88%}.lesson{font-size:13px;gap:9px;padding:10px 8px}.hero p{font-size:17px}.hero{min-height:224px}.explain div{grid-template-columns:150px 1fr}}
+@media(max-width:930px){#sidebar{display:none}.page{margin:0}.mobile{display:grid;margin-left:auto}.brand{padding-right:10px}body.open #sidebar{display:flex}body.open #scrim{position:fixed;inset:0;display:block;z-index:5;border-radius:0;width:100%}main{width:90%}h1{font-size:44px}.hero>svg{width:34%}header{height:60px}}
+@media(max-width:650px){body{font-size:15px}.crumb,.tools{gap:4px}.courseLabel,.trail,.tools .divider,.cheat span+span{display:none}.cheat{border:none;padding:9px}.cheat svg{width:19px}header{padding:0 12px}.crumb b{font-size:13px}.hero{padding:23px 0 22px;min-height:0;display:block}.heroText{padding:0}.hero>svg{position:absolute;right:0;top:15px;width:29%;max-width:150px}.hero h1{font-size:clamp(29px,7.6vw,42px);max-width:72%;margin:10px 0 19px}.hero h1.long{font-size:clamp(26px,6.7vw,35px)}.hero p{font-size:16px}.meta{gap:7px;font-size:12px}.meta b{font-size:11px}h2{font-size:23px}section{padding-top:26px}.explain div{display:block}.explain dd{margin-top:5px}.codebar{padding:0 8px 0 14px}.codebar button{padding:6px}.file{font-size:12px;gap:5px}.ln{width:22px;font-size:12px}pre{font-size:13px;padding:15px 13px}.output{padding:12px 14px}.activity{padding:19px 15px}.activity h2,.divided h2{font-size:21px}.setupLine{align-items:flex-start;flex-direction:column;gap:9px}.action,.secondary{padding:10px 12px}form{gap:6px}.hintBtn{padding:8px 4px}.foot{align-items:flex-start;flex-direction:column-reverse}.foot>div{width:100%;justify-content:space-between}.dialogHead,#dialogBody{padding:16px}.codeButtons{gap:0}.answer{min-width:104px}}
+@media(max-width:380px){.hero>svg{width:25%;top:25px}.meta{gap:4px}.codebar button .saveLabel{display:none}.file{font-size:11px}.crumb .divider{display:none}.hero h1{max-width:76%}}
+@media print{#sidebar,header,.foot,.codeButtons,.setupLine,#toast,form,.exampleToggle{display:none!important}.page{margin:0}main{width:100%}.codebox,.gap{print-color-adjust:exact}pre{white-space:pre-wrap}pre code{min-width:0}.hero{min-height:0}}
+
+.activity label{display:block;font-weight:600;font-size:14px;margin:15px 0 5px}
+textarea#playlist{width:100%;resize:vertical;min-height:108px;background:var(--paper);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:12px;font:15px/1.6 var(--mono)}
+.outputPreview{font-size:14px;color:var(--green);padding:15px 0 0}
+.outputPreview pre{padding:5px 0;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+#finish:not(:empty){margin-top:16px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<button type="button" id="scrim" aria-label="Close course menu" tabindex="-1"></button>
+<aside id="sidebar" aria-label="Course navigation">
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path id="gear" fill="currentColor" fill-rule="evenodd"/><path d="M11 12h10c9 0 9 10 3 11l4 5h-5l-4-5h-2v5h-6v-3h2V15h-2zm6 3v5h4c4 0 4-5 0-5z" fill="currentColor"/></svg>Rust Workshop<button class="sq mobile" data-do="menu" aria-label="Close sidebar" data-icon="x"></button></div>
+<div class="progress"><div><strong>Course progress</strong><span id="progressText"></span></div><progress id="bar" max="16" value="0" aria-label="Lessons complete"></progress></div>
+<nav id="outline" aria-label="Lessons"></nav>
+<div class="asideFoot"><button data-do="setup"><span data-icon="terminal"></span> Windows setup <span data-icon="upright"></span></button></div>
+</aside>
+<div class="page">
+<header><div class="crumb"><button class="sq" data-do="menu" title="Toggle sidebar" aria-label="Toggle course menu" aria-controls="sidebar" data-icon="panel"></button><span class="divider"></span><span class="courseLabel">Course</span><span class="trail" data-icon="right"></span><b id="chapter"></b></div>
+<div class="tools"><button class="sq" title="Find lesson (Ctrl + K)" aria-label="Find lesson" data-do="search" data-icon="search"></button><button class="cheat" data-do="reference" title="Cheat sheet" aria-label="Cheat sheet"><span data-icon="book"></span><span>Cheat sheet</span></button><span class="divider"></span><button class="sq" id="theme" data-do="theme" title="Change theme" aria-label="Change theme"></button></div></header>
+<main id="main" tabindex="-1"></main>
+</div>
+<template id="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224" fill="none" aria-hidden="true">
+<defs>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#a68b65" stroke-width="1.2" opacity=".32"/></pattern>
+ <radialGradient id="fade"><stop offset=".48" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+ <mask id="f"><rect width="360" height="224" fill="url(#fade)"/></mask>
+ <path id="shine" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9" fill="#f1913a" stroke="#d56b24" stroke-width="1.4"/>
+ <g id="arm" stroke="#33261d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M129 128Q88 148 76 104L93 96Q99 125 123 108Z" fill="#ea5129"/>
+  <path d="M86 112C51 112 45 76 72 57Q77 54 77 61L79 82L101 67Q106 65 108 71C116 98 103 111 86 112Z" fill="#ff662e"/>
+  <path d="M66 95Q71 105 84 105" stroke="#ffae67" stroke-width="4"/>
+ </g>
+ <g id="legs" fill="#fa5d2b" stroke="#33261d" stroke-width="3.4" stroke-linejoin="round">
+  <path d="M131 132L94 136Q84 137 80 148L76 164Q76 170 81 166L98 151L133 152Z"/>
+  <path d="M139 141L111 151Q104 153 102 162L100 178Q100 184 105 180L120 164L148 157Z"/>
+  <path d="M150 150L132 165Q127 169 128 187Q129 192 133 188L147 175L168 161Z"/>
+ </g>
+ <g id="eye"><ellipse rx="9" ry="13" fill="#281f1c"/><circle cx="2" cy="-5" r="3.6" fill="white"/></g>
+</defs>
+<rect width="360" height="224" fill="url(#grid)" mask="url(#f)"/>
+<ellipse cx="182" cy="188" rx="129" ry="8" fill="#ad7148" opacity=".16"/>
+<path d="M42 188H318M24 188H33M327 188H342" stroke="#99785b" stroke-width="2" opacity=".6" stroke-linecap="round"/>
+<g transform="translate(-18 0)"><use href="#legs"/><use href="#legs" transform="translate(360 0) scale(-1 1)"/>
+<use href="#arm"/><use href="#arm" transform="translate(360 0) scale(-1 1)"/>
+<path d="M107 118Q107 94 119 80L113 67L131 69L132 54L150 59L157 44L173 52L185 38L196 53L213 46L216 62L234 58L232 73L248 73L241 88Q256 109 253 127Q249 170 184 171Q110 171 107 118Z" fill="#ff7238" stroke="#33261d" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M111 124Q136 150 184 148Q229 148 251 124Q244 168 184 169Q120 169 111 124Z" fill="#ec5129"/>
+<path d="M126 88L130 83M135 77L138 74" stroke="#ffb368" stroke-width="5" stroke-linecap="round"/>
+<use href="#eye" x="161" y="89"/><use href="#eye" x="210" y="89"/>
+<ellipse cx="141" cy="106" rx="10" ry="5" fill="#eb4e29"/><ellipse cx="229" cy="106" rx="10" ry="5" fill="#eb4e29"/>
+<path d="M176 104Q185 115 195 103" stroke="#39261c" stroke-width="3.6" stroke-linecap="round"/>
+</g>
+<g stroke="#252325" stroke-width="3.5" stroke-linejoin="round">
+<path d="M156 177H280V187H125Q118 187 118 177Z" fill="#929390"/>
+<path d="M156 181L173 121Q174 116 180 116H288Q295 116 293 124L277 181Z" fill="#717477"/>
+<path d="M163 181L179 122Q180 116 186 116H294Q301 116 299 124L284 181Z" fill="#393b3e"/>
+<path d="M163 181H285Q284 188 278 188H155Z" fill="#656669"/>
+</g>
+<path d="M223 141L231 148L219 155M235 155H246" stroke="#fff5e7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#shine" x="79" y="37"/><use href="#shine" x="316" y="98"/><use href="#shine" x="31" y="128"/>
+<path d="M245 35L252 21M256 45L270 37M226 32L225 21" stroke="#ed6c35" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M31 66L21 75L31 84M38 84L48 75L38 66" transform="translate(-7 0)" stroke="#a18869" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</template>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialogHead"><h2 id="dialogTitle"></h2><button class="sq" aria-label="Close" data-do="close" data-icon="x"></button></div><div id="dialogBody"></div></dialog>
+<div role="status" id="toast"></div>
+<noscript>This offline course needs JavaScript for the lesson menu and practice checks. Open it in a browser with JavaScript enabled.</noscript>
+<script id="data" type="application/json">[
+ {
+  "title": "Hello, Rust!",
+  "min": 8,
+  "desc": "Write your first Rust program and see how a few lines of code turn into a message in the terminal.",
+  "head": "Your first program",
+  "intro": "Imagine you’re building a music player. Start by printing a greeting in the terminal, the text window where your program runs. Read the code and predict what it prints.",
+  "code": "fn main() {\n    println!(\"Hello, Rust!\");\n}",
+  "out": "Hello, Rust!",
+  "points": [
+   [
+    "~fn main()~",
+    "The ~fn~ keyword defines a function, a named block of work. A Rust executable starts in ~main~. Empty parentheses mean this function takes no inputs."
+   ],
+   [
+    "~{ }~",
+    "The braces group the instructions inside the function. Rust uses braces to tell where the function ends. The indentation helps you read it."
+   ],
+   [
+    "~println!~",
+    "The exclamation mark tells you this is a macro. It prints the text between the quotes and adds a newline. The semicolon ends the statement."
+   ]
+  ],
+  "task": "Complete the macro name so it prints a line.",
+  "gap": "fn main() {\n    println___(\"Player ready\");\n}",
+  "answers": [
+   "!"
+  ],
+  "hint": "A macro call has a punctuation mark between the name and the parentheses.",
+  "challenge": "Replace the greeting with ~Player ready~. Then use a second statement to print ~Now playing: Night Drive~ on its own line.",
+  "solution": "fn main() {\n    println!(\"Player ready\");\n    println!(\"Now playing: Night Drive\");\n}",
+  "result": "Player ready\nNow playing: Night Drive",
+  "q": "Which change prints a different message while keeping the program valid?",
+  "options": [
+   "Rename main to player",
+   "Remove the quotation marks",
+   "Edit the text inside the quotes"
+  ],
+  "correct": 2,
+  "why": "The quoted text is a string literal. The macro prints its contents. The executable still needs a main function."
+ },
+ {
+  "title": "Variables & types",
+  "min": 12,
+  "desc": "Store a track title, count plays, and decide which values your program can change.",
+  "head": "Give a value a name",
+  "intro": "A variable binds a name to a value. Rust can often infer the type from the value, and you can write a type after a colon to make your intention explicit.",
+  "code": "fn main() {\n    let title = \"Night Drive\";\n    let mut plays: u32 = 2;\n    let liked: bool = true;\n\n    plays += 1;\n    println!(\"{title} • {plays} plays • liked: {liked}\");\n}",
+  "out": "Night Drive • 3 plays • liked: true",
+  "points": [
+   [
+    "~let~ and ~mut~",
+    "Bindings start immutable. Use ~let mut~ when you plan to assign a new value. Here ~+= 1~ adds one to the previous count."
+   ],
+   [
+    "Choose a type",
+    "~u32~ is a 32-bit unsigned integer. Use ~i32~ for signed integers, ~f64~ for decimal values, and ~bool~ for ~true~ or ~false~. The literal ~\"Night Drive\"~ has type ~&str~, a view of text."
+   ],
+   [
+    "Capture a name",
+    "Inside a format string, ~{plays}~ inserts the current value. A later ~let plays = ...~ would create a fresh binding with the same name. This is called shadowing."
+   ]
+  ],
+  "task": "Allow the volume to change. Enter the one missing keyword.",
+  "gap": "let ___ volume = 4;\nvolume += 2;",
+  "answers": [
+   "mut"
+  ],
+  "hint": "Place the short form of “mutable” immediately after let.",
+  "challenge": "A song lasts 215 seconds. Use integer division by 60 and the remainder operator ~%~ to display its minutes and seconds. Try changing 215 to 185 and look for 3:05. Use ~{seconds:02}~ to pad a single digit with a zero.",
+  "solution": "fn main() {\n    let duration: u32 = 215;\n    let minutes = duration / 60;\n    let seconds = duration % 60;\n    println!(\"{minutes}:{seconds:02}\");\n}",
+  "result": "3:35",
+  "q": "What does ~let count = 3; let count = count + 2;~ do?",
+  "options": [
+   "Creates a new binding with value 5",
+   "Fails because count is immutable",
+   "Changes the type to a decimal"
+  ],
+  "correct": 0,
+  "why": "The second let shadows the first binding. The old count is available while the new value is being calculated."
+ },
+ {
+  "title": "Functions & expressions",
+  "min": 12,
+  "desc": "Turn a calculation into a reusable function and learn why one semicolon can change its result.",
+  "head": "Return a value",
+  "intro": "Move time conversion out of ~main~. The function signature describes the inputs and the output so callers know exactly what they can pass in and get back.",
+  "code": "fn seconds(minutes: u32, extra: u32) -> u32 {\n    minutes * 60 + extra\n}\n\nfn main() {\n    let length = seconds(3, 35);\n    println!(\"{length} seconds\");\n}",
+  "out": "215 seconds",
+  "points": [
+   [
+    "Parameters",
+    "Each parameter has a name and a type. ~seconds(3, 35)~ assigns the first argument to ~minutes~ and the second to ~extra~ for this call."
+   ],
+   [
+    "~-> u32~",
+    "The arrow introduces the return type. Rust checks that the function produces the promised type."
+   ],
+   [
+    "Tail expression",
+    "A block evaluates to its final expression when it has no trailing semicolon. Adding one here would make the block return the unit value ~()~. Use ~return value;~ when you need to exit early."
+   ]
+  ],
+  "task": "Supply the operator that introduces a return type.",
+  "gap": "fn double(n: u32) ___ u32 {\n    n * 2\n}",
+  "answers": [
+   "->"
+  ],
+  "hint": "Use two characters to draw a right arrow.",
+  "challenge": "Write a function ~remaining(total: u32, elapsed: u32) -> u32~. For this exercise assume elapsed never exceeds total. Call it for a 215-second track after 80 seconds.",
+  "solution": "fn remaining(total: u32, elapsed: u32) -> u32 {\n    total - elapsed\n}\n\nfn main() {\n    println!(\"{} seconds left\", remaining(215, 80));\n}",
+  "result": "135 seconds left",
+  "q": "Why would ~fn one() -> u32 { 1; }~ fail to compile?",
+  "options": [
+   "Functions need parameters",
+   "The block produces () instead of u32",
+   "Rust requires return for every value"
+  ],
+  "correct": 1,
+  "why": "The semicolon turns 1 into a statement. Remove it to make 1 the result of the block."
+ },
+ {
+  "title": "Decisions & loops",
+  "min": 15,
+  "desc": "Choose a playback status, repeat work, and stop when a condition is met.",
+  "head": "Make a choice on each pass",
+  "intro": "The player receives three volume settings. Use a loop to walk through them, then assign a label with an ~if~ expression.",
+  "code": "fn main() {\n    for volume in [0, 4, 9] {\n        let label = if volume == 0 {\n            \"muted\"\n        } else if volume \u003c 8 {\n            \"normal\"\n        } else {\n            \"loud\"\n        };\n        println!(\"{volume} → {label}\");\n    }\n}",
+  "out": "0 → muted\n4 → normal\n9 → loud",
+  "points": [
+   [
+    "~for … in~",
+    "The array holds three integers. Each pass binds the next integer to ~volume~. The loop ends when there are no values left."
+   ],
+   [
+    "~if~ as an expression",
+    "A condition must be a ~bool~. ~==~ compares values, while a single ~=~ assigns one. All branches here produce the same type, ~&str~, so the result can be stored in ~label~."
+   ],
+   [
+    "Other loops",
+    "~while condition { ... }~ repeats while a condition is true. ~loop { ... }~ repeats indefinitely unless you exit. ~break~ leaves the loop and ~continue~ skips to the next pass."
+   ]
+  ],
+  "task": "Enter the comparison operator that checks for equality.",
+  "gap": "if volume ___ 0 {\n    println!(\"Muted\");\n}",
+  "answers": [
+   "=="
+  ],
+  "hint": "A single equals sign assigns a value. Double it to compare.",
+  "challenge": "Print a countdown from 3 to 1, then print ~Play!~. Use ~1..=3~ for a range that includes 3 and ~.rev()~ to visit it backwards.",
+  "solution": "fn main() {\n    for n in (1..=3).rev() {\n        println!(\"{n}\");\n    }\n    println!(\"Play!\");\n}",
+  "result": "3\n2\n1\nPlay!",
+  "q": "How many passes does ~for n in 1..4~ make?",
+  "options": [
+   "4",
+   "2",
+   "3"
+  ],
+  "correct": 2,
+  "why": "A range written with two dots excludes its upper bound. The loop visits 1, 2 and 3. Use 1..=4 to include 4."
+ },
+ {
+  "title": "Ownership & moves",
+  "min": 15,
+  "desc": "Trace who owns a song title and predict when Rust will release its memory.",
+  "head": "Follow the owner",
+  "intro": "A ~String~ owns a buffer of UTF-8 text. Rust tracks which binding is responsible for that buffer. Watch the title change owners without making a second copy of its text.",
+  "code": "fn main() {\n    let queued = String::from(\"Night Drive\");\n    let playing = queued;\n    println!(\"Now playing: {playing}\");\n}",
+  "out": "Now playing: Night Drive",
+  "points": [
+   [
+    "Create",
+    "~String::from~ builds an owned string from a string literal. The double colon selects a function associated with the ~String~ type."
+   ],
+   [
+    "Move",
+    "Assigning ~queued~ to ~playing~ transfers ownership. Trying to print ~queued~ afterwards would produce a ‘use of moved value’ error. Passing a ~String~ into a function that takes ~String~ also moves it."
+   ],
+   [
+    "Drop or copy",
+    "At the closing brace, Rust drops ~playing~ and releases its buffer. Simple values like ~u32~ implement ~Copy~ and stay usable after assignment. For an independent copy of a ~String~, explicitly call ~.clone()~."
+   ]
+  ],
+  "task": "Keep two independent copies of the title. Fill in the method name.",
+  "gap": "let title = String::from(\"Glow\");\nlet backup = title.___();\nprintln!(\"{title} / {backup}\");",
+  "answers": [
+   "clone"
+  ],
+  "hint": "This five-letter method makes another owned value.",
+  "challenge": "Create an owned string ~Echo~. Give a copy to a mutable variable named ~remix~. Append ~ (live)~ with ~push_str~ and print both versions. Explain why changing the second string leaves the first intact.",
+  "solution": "fn main() {\n    let original = String::from(\"Echo\");\n    let mut remix = original.clone();\n    remix.push_str(\" (live)\");\n    println!(\"{original} / {remix}\");\n}",
+  "result": "Echo / Echo (live)",
+  "q": "After ~let a = String::from(\"Hi\"); let b = a;~, which name can you print?",
+  "options": [
+   "Only a",
+   "Only b",
+   "Both names"
+  ],
+  "correct": 1,
+  "why": "String does not implement Copy. The assignment moves ownership into b, leaving a unusable until it is reinitialized."
+ },
+ {
+  "title": "Borrowing & references",
+  "min": 15,
+  "desc": "Let a function read or edit a value while the caller keeps ownership.",
+  "head": "Lend a title to a function",
+  "intro": "Cloning every title just to display it wastes work. A reference lets another function access the original value for a limited time.",
+  "code": "fn add_live(title: &mut String) {\n    title.push_str(\" (live)\");\n}\n\nfn show(title: &str) {\n    println!(\"{title}\");\n}\n\nfn main() {\n    let mut song = String::from(\"Echo\");\n    show(&song);\n    add_live(&mut song);\n    show(&song);\n}",
+  "out": "Echo\nEcho (live)",
+  "points": [
+   [
+    "Shared access",
+    "~&song~ borrows the string. Rust can convert ~&String~ to a ~&str~ view when calling ~show~. Many readers can share the same data."
+   ],
+   [
+    "Exclusive access",
+    "~&mut song~ lets ~add_live~ change the string. The binding must be mutable too. While this exclusive borrow is in use, other references cannot access the same data."
+   ],
+   [
+    "When a borrow ends",
+    "Each call finishes using its reference before the next call begins. If you stored a shared reference and used it again after the edit, the borrow would overlap the edit and Rust would reject it."
+   ]
+  ],
+  "task": "Pass a mutable reference to the title.",
+  "gap": "let mut song = String::from(\"Echo\");\nadd_live(___ song);",
+  "answers": [
+   "&mut"
+  ],
+  "hint": "Combine the borrow symbol with the keyword for mutability.",
+  "challenge": "Write ~skip~ to increase a borrowed ~u32~ by one. Use ~*count~ to access the number behind a reference. Call the function twice and print the caller’s value.",
+  "solution": "fn skip(count: &mut u32) {\n    *count += 1;\n}\n\nfn main() {\n    let mut skips = 0;\n    skip(&mut skips);\n    skip(&mut skips);\n    println!(\"{skips} skips\");\n}",
+  "result": "2 skips",
+  "q": "Which arrangement can be in active use for the same String at one time?",
+  "options": [
+   "Two shared references",
+   "Two mutable references",
+   "One mutable and one shared reference"
+  ],
+  "correct": 0,
+  "why": "Several readers can coexist. A mutable reference needs exclusive access to the data it covers while in use."
+ },
+ {
+  "title": "Strings & slices",
+  "min": 14,
+  "desc": "Extract a title from a line of text without copying it or cutting through a Unicode character.",
+  "head": "Borrow part of a string",
+  "intro": "A slice is a view into a contiguous sequence. A string slice, ~&str~, describes a region of UTF-8 text. Here the slice points into the line owned by ~row~.",
+  "code": "fn first_field(row: &str) -> &str {\n    match row.split_once('|') {\n        Some((name, _)) => name.trim(),\n        None => row.trim(),\n    }\n}\n\nfn main() {\n    let row = String::from(\"  Café | 180\");\n    let title = first_field(&row);\n    println!(\"{title}: {} bytes\", title.len());\n}",
+  "out": "Café: 5 bytes",
+  "points": [
+   [
+    "Split safely",
+    "~split_once~ looks for the first separator. ~Some((name, _))~ means it found two pieces and we ignore the second. ~None~ handles a missing separator. ~match~ picks the matching branch. Lesson 9 explores this in detail."
+   ],
+   [
+    "Borrowed output",
+    "~trim()~ returns a slice without surrounding whitespace. The returned view may live only as long as its source. With one input reference, Rust infers which input the output borrows from."
+   ],
+   [
+    "Bytes and characters",
+    "~len()~ counts bytes. The letter é takes two UTF-8 bytes here. ~chars().count()~ counts Unicode scalar values. A range such as ~&text[0..4]~ can panic if an endpoint splits a character or is out of bounds."
+   ]
+  ],
+  "task": "Remove leading and trailing whitespace without allocating another string.",
+  "gap": "let raw = \"  Echo  \";\nlet title = raw.___();",
+  "answers": [
+   "trim"
+  ],
+  "hint": "Use the same four-letter method as first_field.",
+  "challenge": "Write a function that counts Unicode scalar values in a title. Compare the result to its byte length for ~Café~. Then try a plain ASCII title.",
+  "solution": "fn count_chars(title: &str) -> usize {\n    title.chars().count()\n}\n\nfn main() {\n    let title = \"Café\";\n    println!(\"{} bytes, {} chars\", title.len(), count_chars(title));\n}",
+  "result": "5 bytes, 4 chars",
+  "q": "Why can’t a function return a slice of a String it creates and drops locally?",
+  "options": [
+   "Slices can contain only ASCII",
+   "Slices always copy their source",
+   "The slice would outlive its source"
+  ],
+  "correct": 2,
+  "why": "A view needs valid storage. Return the owned String, or borrow from a value supplied by the caller."
+ },
+ {
+  "title": "Structs & methods",
+  "min": 15,
+  "desc": "Model a track with named fields and give it a method that formats its duration.",
+  "head": "Group related values",
+  "intro": "A title and a duration belong together. Define a ~Track~ type so you can pass them around as a single value and describe the operations that make sense for a track.",
+  "code": "struct Track {\n    title: String,\n    seconds: u32,\n}\n\nimpl Track {\n    fn duration(&self) -> String {\n        let min = self.seconds / 60;\n        let sec = self.seconds % 60;\n        format!(\"{min}:{sec:02}\")\n    }\n}\n\nfn main() {\n    let song = Track {\n        title: String::from(\"Glow\"),\n        seconds: 187,\n    };\n    println!(\"{} • {}\", song.title, song.duration());\n}",
+  "out": "Glow • 3:07",
+  "points": [
+   [
+    "Fields",
+    "A ~struct~ declares a shape. To build an instance, supply a value for every field. Use dot notation to read a field such as ~song.title~."
+   ],
+   [
+    "Methods",
+    "Inside ~impl Track~, ~&self~ borrows the current instance. A call like ~song.duration()~ borrows ~song~ automatically. Choose ~&mut self~ for edits or ~self~ to consume the instance."
+   ],
+   [
+    "Format a result",
+    "~format!~ creates an owned ~String~. The ~:02~ specifier pads the seconds to two digits with zeroes. The caller decides where to display the result."
+   ]
+  ],
+  "task": "Complete the method parameter so the method only borrows its track for reading.",
+  "gap": "fn is_short(___) -> bool {\n    self.seconds \u003c 120\n}",
+  "answers": [
+   "&self"
+  ],
+  "hint": "Borrow the current instance with an ampersand.",
+  "challenge": "Give ~Track~ a method named ~extend~ that adds a given number of seconds. Create a 90-second track, extend it by 30 seconds, then print its new length.",
+  "solution": "struct Track {\n    title: String,\n    seconds: u32,\n}\n\nimpl Track {\n    fn extend(&mut self, extra: u32) {\n        self.seconds += extra;\n    }\n}\n\nfn main() {\n    let mut song = Track {\n        title: String::from(\"Glow\"),\n        seconds: 90,\n    };\n    song.extend(30);\n    println!(\"{}: {} seconds\", song.title, song.seconds);\n}",
+  "result": "Glow: 120 seconds",
+  "q": "What does ~&mut self~ allow a method to do?",
+  "options": [
+   "Use no instance",
+   "Edit the caller’s instance through a borrow",
+   "Take permanent ownership of the instance"
+  ],
+  "correct": 1,
+  "why": "The receiver is an exclusive reference. Changes remain visible to the caller when the borrow ends."
+ },
+ {
+  "title": "Enums & pattern matching",
+  "min": 15,
+  "desc": "Represent playback states and handle every possible case, including a missing value.",
+  "head": "Model one state at a time",
+  "intro": "A player can be stopped, paused at a position, or playing a title. An enum lets each possibility carry exactly the data it needs.",
+  "code": "enum State {\n    Stopped,\n    Paused(u32),\n    Playing(String),\n}\n\nfn describe(state: &State) {\n    match state {\n        State::Stopped => println!(\"Stopped\"),\n        State::Paused(sec) => println!(\"Paused at {sec}s\"),\n        State::Playing(title) => println!(\"Playing {title}\"),\n    }\n}\n\nfn main() {\n    describe(&State::Playing(String::from(\"Echo\")));\n    describe(&State::Paused(42));\n    describe(&State::Stopped);\n}",
+  "out": "Playing Echo\nPaused at 42s\nStopped",
+  "points": [
+   [
+    "Variants",
+    "Each ~State~ value has one variant. Only the ~Paused~ variant stores a position. This makes combinations such as stopped and playing at once impossible."
+   ],
+   [
+    "Match arms",
+    "A ~match~ checks patterns from top to bottom. The first matching arm runs. Rust checks that every possibility is covered. A final ~_~ can stand for any remaining case."
+   ],
+   [
+    "~Option\u003cT>~",
+    "Rust provides a generic enum for a value that might be absent. ~Some(title)~ carries a title and ~None~ carries nothing. The ~T~ is a placeholder for the contained type."
+   ]
+  ],
+  "task": "Match a missing title in this Option.",
+  "gap": "match title {\n    Some(name) => println!(\"{name}\"),\n    ___ => println!(\"Empty queue\"),\n}",
+  "answers": [
+   "None"
+  ],
+  "hint": "Use the empty variant of Option, starting with a capital N.",
+  "challenge": "Write ~label~ taking ~Option\u003c&str>~ and returning the title if present, or ~Silence~ when empty. Call it with each variant.",
+  "solution": "fn label(title: Option\u003c&str>) -> &str {\n    match title {\n        Some(name) => name,\n        None => \"Silence\",\n    }\n}\n\nfn main() {\n    println!(\"{}\", label(Some(\"Pulse\")));\n    println!(\"{}\", label(None));\n}",
+  "result": "Pulse\nSilence",
+  "q": "You add a ~Buffering~ variant to State. What happens to the original describe function?",
+  "options": [
+   "It silently skips Buffering",
+   "It uses the Stopped arm",
+   "It fails the exhaustiveness check"
+  ],
+  "correct": 2,
+  "why": "The match has no wildcard or Buffering arm. The compiler points out the newly uncovered state."
+ },
+ {
+  "title": "Vectors & collections",
+  "min": 15,
+  "desc": "Build a queue that can grow, remove a track, and look up an item safely.",
+  "head": "Keep an ordered playlist",
+  "intro": "An array has a fixed length. A ~Vec\u003cT>~ stores values of the same type and can grow as the program runs. Let’s add a track, inspect the queue and take the last item out.",
+  "code": "fn main() {\n    let mut queue = vec![\"Echo\", \"Glow\"];\n    queue.push(\"Orbit\");\n\n    for title in &queue {\n        println!(\"• {title}\");\n    }\n\n    if let Some(last) = queue.pop() {\n        println!(\"Removed {last}\");\n    }\n    println!(\"{} tracks left\", queue.len());\n}",
+  "out": "• Echo\n• Glow\n• Orbit\nRemoved Orbit\n2 tracks left",
+  "points": [
+   [
+    "Grow and shrink",
+    "~vec!~ creates a vector. ~push~ adds to the end. ~pop~ removes the last item and returns an ~Option~ in case the vector is empty. ~if let~ handles just the pattern you care about."
+   ],
+   [
+    "Borrow the collection",
+    "~for title in &queue~ borrows each item and leaves the vector usable. ~for title in queue~ consumes the vector. A function accepting ~&[T]~ can read a slice of a vector or array."
+   ],
+   [
+    "Safe lookups",
+    "Indices start at zero. ~queue[0]~ panics on an empty vector. ~queue.get(0)~ returns ~None~ for a missing index. For lookups by a key such as a title, consider ~std::collections::HashMap~."
+   ]
+  ],
+  "task": "Use the safe lookup method that returns an Option.",
+  "gap": "let queue = vec![\"Echo\", \"Glow\"];\nlet second = queue.___(1);",
+  "answers": [
+   "get"
+  ],
+  "hint": "Use a three-letter method to retrieve an item by index.",
+  "challenge": "Count repeated titles in a ~HashMap~. Import it with ~use std::collections::HashMap;~. For each title, ~counts.entry(title).or_insert(0)~ returns a mutable reference to the stored count. Increment it with ~*~ and print the count for Echo.",
+  "solution": "use std::collections::HashMap;\n\nfn main() {\n    let mut counts = HashMap::new();\n    for title in [\"Echo\", \"Glow\", \"Echo\"] {\n        let count = counts.entry(title).or_insert(0);\n        *count += 1;\n    }\n    println!(\"Echo: {}\", counts[\"Echo\"]);\n}",
+  "result": "Echo: 2",
+  "q": "Which loop lets you call ~queue.push(...)~ after the loop ends?",
+  "options": [
+   "for title in &queue",
+   "for title in queue",
+   "for title in queue.into_iter()"
+  ],
+  "correct": 0,
+  "why": "Borrowing the vector preserves it. Both other loops consume this Vec and move its elements out."
+ },
+ {
+  "title": "Errors & Result",
+  "min": 16,
+  "desc": "Parse a duration, handle bad input, and pass failures back to the caller.",
+  "head": "Make failure visible",
+  "intro": "Someone enters ~oops~ where the player expects a number. A ~Result\u003cT, E>~ represents success with ~Ok(T)~ or failure with ~Err(E)~. Use that distinction to give useful feedback.",
+  "code": "use std::num::ParseIntError;\n\nfn duration(text: &str) -> Result\u003cu32, ParseIntError> {\n    let seconds = text.trim().parse::\u003cu32>()?;\n    Ok(seconds)\n}\n\nfn main() {\n    for raw in [\" 215 \", \"oops\"] {\n        match duration(raw) {\n            Ok(n) => println!(\"{n} seconds\"),\n            Err(_) => println!(\"Invalid duration: {raw}\"),\n        }\n    }\n}",
+  "out": "215 seconds\nInvalid duration: oops",
+  "points": [
+   [
+    "Choose the parsed type",
+    "~parse::\u003cu32>()~ asks for an unsigned integer. A negative number, nonnumeric text, or a value outside the range of ~u32~ produces an error."
+   ],
+   [
+    "Propagate with ~?~",
+    "On success, ~?~ extracts the inner value. On failure it returns early from the enclosing function, converting the error when needed. The function’s return type must support propagation."
+   ],
+   [
+    "Decide where to recover",
+    "Here ~main~ reports the invalid entry and continues. Calling ~unwrap()~ on an error would panic. Keep the error when the caller can do something useful with it."
+   ]
+  ],
+  "task": "Propagate the parsing error with a single operator.",
+  "gap": "fn read(text: &str) -> Result\u003cu32, ParseIntError> {\n    let n = text.parse::\u003cu32>()___;\n    Ok(n)\n}",
+  "answers": [
+   "?"
+  ],
+  "hint": "The operator goes just before the semicolon.",
+  "challenge": "Accept only positive durations. Convert parsing failures with ~.map_err(|_| \"Expected a number\")~. Return a separate error for zero. The type ~&'static str~ can hold a message written as a string literal.",
+  "solution": "fn validate(text: &str) -> Result\u003cu32, &'static str> {\n    let n = text.trim().parse::\u003cu32>()\n        .map_err(|_| \"Expected a number\")?;\n    if n == 0 {\n        return Err(\"Duration must be positive\");\n    }\n    Ok(n)\n}\n\nfn main() {\n    for text in [\"90\", \"0\", \"abc\"] {\n        match validate(text) {\n            Ok(n) => println!(\"{n}s\"),\n            Err(message) => println!(\"{message}\"),\n        }\n    }\n}",
+  "result": "90s\nDuration must be positive\nExpected a number",
+  "q": "What does ~?~ do when parsing returns Err in duration?",
+  "options": [
+   "Substitutes zero",
+   "Returns the error from duration",
+   "Stops the whole application immediately"
+  ],
+  "correct": 1,
+  "why": "The enclosing function returns early. Its caller receives the error and decides how to respond."
+ },
+ {
+  "title": "Iterators & closures",
+  "min": 16,
+  "desc": "Filter a playlist, transform its tracks, and sum a selection without manual bookkeeping.",
+  "head": "Build a sequence of operations",
+  "intro": "Suppose you want the combined length of all tracks under three minutes. Use small steps that each express one part of the calculation.",
+  "code": "fn main() {\n    let lengths = vec![90_u32, 215, 120, 180];\n    let limit = 180;\n\n    let total: u32 = lengths.iter()\n        .copied()\n        .filter(|&n| n \u003c limit)\n        .sum();\n\n    println!(\"{total} seconds\");\n}",
+  "out": "210 seconds",
+  "points": [
+   [
+    "Iteration",
+    "~iter()~ yields shared references. ~copied()~ turns the references into numbers because ~u32~ implements ~Copy~. The original vector is still available."
+   ],
+   [
+    "Closures",
+    "~|&n| n \u003c limit~ is an anonymous function that reads ~limit~ from its surroundings. ~filter~ lends the closure each item. The ~&n~ pattern extracts the number from that reference. Exactly 180 is excluded."
+   ],
+   [
+    "Lazy work",
+    "~filter~ keeps matching items and ~map~ transforms items. These adapters do their work when something consumes the iterator. ~sum~ adds its values and ~collect~ can gather them into a vector."
+   ]
+  ],
+  "task": "Choose the adapter that transforms each minute count into seconds.",
+  "gap": "let seconds: Vec\u003cu32> = [1, 2, 3].into_iter()\n    .___(|m| m * 60)\n    .collect();",
+  "answers": [
+   "map"
+  ],
+  "hint": "Think of mapping each input to a new output.",
+  "challenge": "Start with ~[0, 1, 4, 2]~ minutes. Remove zeroes, convert the remaining minutes to seconds, and collect them into a vector. Print the vector with the debug formatter ~{:?}~.",
+  "solution": "fn main() {\n    let seconds: Vec\u003cu32> = [0, 1, 4, 2]\n        .into_iter()\n        .filter(|&m| m > 0)\n        .map(|m| m * 60)\n        .collect();\n    println!(\"{seconds:?}\");\n}",
+  "result": "[60, 240, 120]",
+  "q": "When does the filter closure in the example run?",
+  "options": [
+   "When the vector is created",
+   "As soon as filter is attached",
+   "As sum requests items"
+  ],
+  "correct": 2,
+  "why": "The iterator chain describes the work. The terminal operation sum pulls values through it."
+ },
+ {
+  "title": "Traits & generics",
+  "min": 16,
+  "desc": "Define a shared behavior and write a function that works with different types.",
+  "head": "Print anything with a label",
+  "intro": "A song and an episode have different fields. The player just needs a label to display. A trait specifies behavior each type agrees to provide.",
+  "code": "trait Label {\n    fn label(&self) -> String;\n}\n\nstruct Song { title: String }\nstruct Episode { number: u32 }\n\nimpl Label for Song {\n    fn label(&self) -> String {\n        format!(\"Song: {}\", self.title)\n    }\n}\n\nimpl Label for Episode {\n    fn label(&self) -> String {\n        format!(\"Episode {}\", self.number)\n    }\n}\n\nfn display\u003cT: Label>(item: &T) {\n    println!(\"{}\", item.label());\n}\n\nfn main() {\n    display(&Song { title: String::from(\"Echo\") });\n    display(&Episode { number: 7 });\n}",
+  "out": "Song: Echo\nEpisode 7",
+  "points": [
+   [
+    "Declare behavior",
+    "~trait Label~ lists the required method signature. A semicolon ends the declaration because the implementation supplies the body."
+   ],
+   [
+    "Implement the trait",
+    "Each ~impl Label for ...~ defines what the label means for that particular type. Both borrow their receiver and return an owned string."
+   ],
+   [
+    "Constrain a parameter",
+    "~T~ is a type parameter. The bound ~T: Label~ means every type used for this call must implement ~Label~. This guarantee makes ~item.label()~ valid. You could also write ~item: &impl Label~ here."
+   ]
+  ],
+  "task": "Constrain T to types that implement the required trait.",
+  "gap": "fn display\u003cT: ___>(item: &T) {\n    println!(\"{}\", item.label());\n}",
+  "answers": [
+   "Label"
+  ],
+  "hint": "Use the exact name from the trait declaration.",
+  "challenge": "Create a ~Length~ trait with a ~seconds(&self) -> u32~ method. Implement it for a ~Clip~ holding minutes. Write a generic function that returns twice the clip's seconds. Assume the inputs are small.",
+  "solution": "trait Length {\n    fn seconds(&self) -> u32;\n}\n\nstruct Clip { minutes: u32 }\n\nimpl Length for Clip {\n    fn seconds(&self) -> u32 {\n        self.minutes * 60\n    }\n}\n\nfn twice\u003cT: Length>(item: &T) -> u32 {\n    item.seconds() * 2\n}\n\nfn main() {\n    println!(\"{}\", twice(&Clip { minutes: 3 }));\n}",
+  "result": "360",
+  "q": "What must a new Podcast type do before display can accept it?",
+  "options": [
+   "Implement Label",
+   "Have a field named title",
+   "Be converted to Song"
+  ],
+  "correct": 0,
+  "why": "The bound requires the Label behavior. The internal fields can have any shape."
+ },
+ {
+  "title": "Modules & testing",
+  "min": 15,
+  "desc": "Separate reusable logic from the interface and test the edge cases that matter.",
+  "head": "Test a time formatter",
+  "intro": "When a track passes 59 seconds the minute should roll over. Move the formatter into a module and make that boundary a permanent test. Run ~cargo test~ to execute the tests and ~cargo run~ for the normal output.",
+  "code": "mod clock {\n    pub fn stamp(seconds: u32) -> String {\n        format!(\"{}:{:02}\", seconds / 60, seconds % 60)\n    }\n}\n\nfn main() {\n    println!(\"{}\", clock::stamp(61));\n}\n\n#[cfg(test)]\nmod tests {\n    use super::clock::stamp;\n\n    #[test]\n    fn minute_boundary() {\n        assert_eq!(stamp(59), \"0:59\");\n        assert_eq!(stamp(60), \"1:00\");\n    }\n}",
+  "out": "1:01",
+  "points": [
+   [
+    "Organize code",
+    "~mod clock~ creates a namespace. Items are private by default. ~pub~ makes ~stamp~ accessible from outside its module through ~clock::stamp~. For a larger project, ~mod clock;~ can load ~src/clock.rs~."
+   ],
+   [
+    "Test-only code",
+    "~#[cfg(test)]~ includes this module in test builds. ~use super::clock::stamp~ brings the formatter into scope from the parent module. ~#[test]~ marks a function for the test runner."
+   ],
+   [
+    "Make a prediction",
+    "~assert_eq!~ compares actual and expected values. A mismatch fails the test. Change the expected value to ~\"0:60\"~ and read the difference, then restore it."
+   ]
+  ],
+  "task": "Enter the assertion macro name to compare the output with the expected value.",
+  "gap": "#[test]\nfn silence() {\n    ___!(stamp(0), \"0:00\");\n}",
+  "answers": [
+   "assert_eq"
+  ],
+  "hint": "The macro name ends with an underscore and eq.",
+  "challenge": "Add a second test for zero and a track over ten minutes. Use 605 seconds and verify that the last digit is padded. Run ~cargo test~ and look for two passing tests.",
+  "solution": "mod clock {\n    pub fn stamp(seconds: u32) -> String {\n        format!(\"{}:{:02}\", seconds / 60, seconds % 60)\n    }\n}\n\nfn main() {\n    println!(\"{}\", clock::stamp(605));\n}\n\n#[cfg(test)]\nmod tests {\n    use super::clock::stamp;\n\n    #[test]\n    fn minute_boundary() {\n        assert_eq!(stamp(59), \"0:59\");\n        assert_eq!(stamp(60), \"1:00\");\n    }\n\n    #[test]\n    fn zero_and_long_tracks() {\n        assert_eq!(stamp(0), \"0:00\");\n        assert_eq!(stamp(605), \"10:05\");\n    }\n}",
+  "result": "10:05",
+  "q": "What command runs the functions marked with ~#[test]~?",
+  "options": [
+   "cargo run",
+   "cargo test",
+   "cargo fmt"
+  ],
+  "correct": 1,
+  "why": "Cargo builds a test executable and runs the tests. The normal main function is the entry point for cargo run."
+ },
+ {
+  "title": "Files & CLI arguments",
+  "min": 18,
+  "desc": "Read a text playlist from disk and handle missing files without a crash.",
+  "head": "Give the program a file",
+  "intro": "A command-line interface (CLI) accepts arguments after the program name. This reader uses a built-in sample when no path is supplied. Pass a file to replace the sample with your own tracks.",
+  "code": "use std::{env, fs, io};\n\nfn main() -> io::Result\u003c()> {\n    let text = match env::args_os().nth(1) {\n        Some(path) => fs::read_to_string(path)?,\n        None => String::from(\"Echo\\nGlow\\n\\nOrbit\\n\"),\n    };\n\n    for line in text.lines() {\n        let title = line.trim();\n        if !title.is_empty() {\n            println!(\"• {title}\");\n        }\n    }\n    Ok(())\n}",
+  "out": "• Echo\n• Glow\n• Orbit",
+  "points": [
+   [
+    "Pass a path",
+    "The first argument, index 0, is normally the program name. ~nth(1)~ picks the next argument. ~args_os~ works with the operating system’s native strings, including file paths."
+   ],
+   [
+    "Read text",
+    "~fs::read_to_string~ reads the entire file as UTF-8. A missing file or invalid UTF-8 produces an error. ~io::Result\u003c()>~ communicates success with no extra data or a failure that ~main~ can report."
+   ],
+   [
+    "Try a real file",
+    "Save a UTF-8 file called ~songs.txt~ next to ~Cargo.toml~. Put one title on each line. Run ~cargo run -- songs.txt~ there. The double dash passes the remaining arguments to your program. Quote paths with spaces."
+   ]
+  ],
+  "task": "Skip the executable name and retrieve the first user-supplied argument.",
+  "gap": "let path = std::env::args_os().nth(___);",
+  "answers": [
+   "1"
+  ],
+  "hint": "This iterator uses zero-based positions.",
+  "challenge": "Write a version that prints just the number of nonempty titles. Keep the sample fallback. Use ~.lines()~, ~.filter(...)~ and ~.count()~. Check a file containing only blank lines.",
+  "solution": "use std::{env, fs, io};\n\nfn main() -> io::Result\u003c()> {\n    let text = match env::args_os().nth(1) {\n        Some(path) => fs::read_to_string(path)?,\n        None => String::from(\"Echo\\nGlow\\n\\nOrbit\\n\"),\n    };\n    let count = text.lines()\n        .filter(|line| !line.trim().is_empty())\n        .count();\n    println!(\"{count} tracks\");\n    Ok(())\n}",
+  "result": "3 tracks",
+  "q": "What happens if you supply a file path that does not exist?",
+  "options": [
+   "The program creates the file",
+   "The sample is automatically used",
+   "The read error propagates out of main"
+  ],
+  "correct": 2,
+  "why": "The fallback runs only when there is no argument. A supplied path selects the read branch, where ? propagates errors."
+ },
+ {
+  "title": "Project: Playlist CLI",
+  "min": 35,
+  "desc": "Build a complete playlist inspector that validates tracks, reports bad lines, and totals the playing time.",
+  "head": "Build a playlist inspector",
+  "intro": "Use one line per track in the form ~title|seconds~. Accept a path or use the demo playlist. Ignore blank lines, report malformed rows with their line numbers, and keep going. Try writing the parser first, then compare it with the working program.",
+  "code": "use std::{env, fs, io};\n\nstruct Track {\n    title: String,\n    seconds: u32,\n}\n\nfn parse_track(row: &str) -> Result\u003cTrack, &'static str> {\n    let (title, raw) = row.split_once('|').ok_or(\"missing |\")?;\n    let title = title.trim();\n    if title.is_empty() {\n        return Err(\"empty title\");\n    }\n    let seconds = raw.trim().parse::\u003cu32>()\n        .map_err(|_| \"invalid duration\")?;\n    if seconds == 0 {\n        return Err(\"zero duration\");\n    }\n    Ok(Track { title: title.to_owned(), seconds })\n}\n\nfn stamp(sec: u64) -> String {\n    format!(\"{}:{:02}\", sec / 60, sec % 60)\n}\n\nfn main() -> io::Result\u003c()> {\n    let text = match env::args_os().nth(1) {\n        Some(path) => fs::read_to_string(path)?,\n        None => String::from(\"Echo|95\\nBad row\\nGlow|187\"),\n    };\n\n    let mut tracks = Vec::new();\n    for (i, row) in text.lines().enumerate() {\n        if row.trim().is_empty() {\n            continue;\n        }\n        match parse_track(row) {\n            Ok(track) => tracks.push(track),\n            Err(msg) => println!(\"Line {}: {msg}\", i + 1),\n        }\n    }\n\n    for track in &tracks {\n        println!(\"{}  {}\", stamp(u64::from(track.seconds)), track.title);\n    }\n    let total: u64 = tracks.iter()\n        .map(|t| u64::from(t.seconds))\n        .sum();\n    println!(\"{} tracks • {}\", tracks.len(), stamp(total));\n    Ok(())\n}",
+  "out": "Line 2: missing |\n1:35  Echo\n3:07  Glow\n2 tracks • 4:42",
+  "points": [
+   [
+    "Parse one row",
+    "~ok_or~ converts a missing separator into a specific error. ~map_err~ translates the integer error. ~to_owned~ gives each track an independent title. The shorthand field ~seconds~ uses the variable with the same name."
+   ],
+   [
+    "Recover per line",
+    "~enumerate~ pairs each row with its zero-based position. Add one for the human-readable line number. A bad line is reported and skipped. A file read failure stops the program because there are no rows to process."
+   ],
+   [
+    "Verify the totals",
+    "Create ~playlist.txt~ with ~Sunrise|60~ and ~Orbit|125~ on separate lines. Run ~cargo run -- playlist.txt~ and expect ~2 tracks • 3:05~. Add ~Oops|0~ on line 3. The total should stay the same, with a warning for line 3. An empty file should give ~0 tracks • 0:00~."
+   ]
+  ],
+  "task": "Keep only valid tracks by appending each successful value to the vector.",
+  "gap": "match parse_track(row) {\n    Ok(track) => tracks.___(track),\n    Err(msg) => println!(\"{msg}\"),\n}",
+  "answers": [
+   "push"
+  ],
+  "hint": "Use the vector method that appends one item.",
+  "challenge": "Add automated tests to the end of the program. Check a whitespace-padded row, a missing separator, a blank title, a nonnumeric duration, a zero duration, and a minute boundary. Run ~cargo test~. For an extra challenge, sort the tracks by duration with ~tracks.sort_by_key(|t| t.seconds);~ before printing them.",
+  "solution": "#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn trims_valid_fields() {\n        let track = parse_track(\" Echo | 95 \").unwrap();\n        assert_eq!(track.title, \"Echo\");\n        assert_eq!(track.seconds, 95);\n    }\n\n    #[test]\n    fn rejects_bad_rows() {\n        for row in [\"Oops\", \" |20\", \"A|bad\", \"A|0\"] {\n            assert!(parse_track(row).is_err(), \"{row}\");\n        }\n    }\n\n    #[test]\n    fn formats_time() {\n        assert_eq!(stamp(60), \"1:00\");\n        assert_eq!(stamp(282), \"4:42\");\n    }\n}",
+  "result": "3 passed, 0 failed",
+  "q": "Why does a malformed row leave the remaining tracks available?",
+  "options": [
+   "The match handles Err inside the loop",
+   "The ? operator always skips the current line",
+   "Vec automatically rejects invalid data"
+  ],
+  "correct": 0,
+  "why": "parse_track uses ? to return a failure for that one row. The loop handles the failure locally, then proceeds to the next row."
+ }
+]
+</script>
+<script>'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const data=JSON.parse($('#data').textContent);
+const groups=['Foundations','Ownership & data','Working with data','Building programs'];
+const key='rust-workshop-playlist-v1';
+let saved={},canSave=true;
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{canSave=false}
+const completed=new Set(saved.done||[]),checks=new Set(saved.checks||[]),solved=new Set(saved.solved||[]);
+const small=matchMedia('(max-width:930px)');
+const outline=$('#outline'),main=$('#main'),dialog=$('#dialog');
+let current=0, dark=!!saved.dark, timer;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fmt=s=>esc(s).replace(/~([^~]+)~/g,'<code>$1</code>');
+const pad=n=>String(n).padStart(2,'0');
+const icons={
+panel:'M3 4h18v16H3zM9 4v16',
+right:'M9 6l6 6-6 6',down:'M6 9l6 6 6-6',arrow:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7 7-7-7 7-7',
+upright:'M5 19 19 5M6 5h13v13',x:'M6 6l12 12M6 18 18 6',
+search:'M17 10.5a6.9 6.9 0 1 1-13.8 0 6.9 6.9 0 1 1 13.8 0ZM15.5 15.5 21 21',
+book:'M12 6C9 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 1v14',
+moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
+sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2',
+copy:'M9 9h11v12H9zM15 6V3H4v12h2',
+check:'M4 12l5 5L20 6',terminal:'M4 5l7 7-7 7M13 19h7',
+file:'M14 2H5v20h14V7ZM14 2v6h5M9 12l-2 2 2 2m6-4 2 2-2 2',
+save:'M12 3v12M7 10l5 5 5-5M4 16v5h16v-5',
+code:'M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
+edit:'M15 5l4 4M4 16 17 3l4 4L8 20l-5 1Z',
+quiz:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.5 9a2.5 2.5 0 1 1 4 2c-1 .6-1.5 1.1-1.5 2.5M12 17v.1',
+music:'M9 17V5l11-2v12M9 17c0 4-6 5-6 1s6-4 6-1ZM20 15c0 4-6 5-6 1s6-4 6-1Z'
+};
+function icon(k){return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'}
+$$('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
+let path='';
+for(let i=0;i<64;i++){
+ const a=i*Math.PI/32,r=i%4===0||i%4===3?16.8:19.6;
+ path+=(i?'L':'M')+(20+r*Math.cos(a))+' '+(20+r*Math.sin(a))
+}
+$('#gear').setAttribute('d',path+'ZM34 20a14 14 0 1 1-28 0 14 14 0 0 1 28 0Z');
+function toast(msg){clearTimeout(timer);$('#toast').textContent=msg;timer=setTimeout(()=>$('#toast').textContent='',3200)}
+function save(){
+ saved.current=current;if(canSave)try{localStorage.setItem(key,JSON.stringify({done:[...completed],checks:[...checks],solved:[...solved],current,dark}))}catch{canSave=false}
+ if(!canSave)toast('Browser storage unavailable. Progress lasts for this session.')
+}
+function setTheme(){document.documentElement.classList.toggle('dark',dark);$('#theme').innerHTML=icon(dark?'sun':'moon');$('#theme').title=dark?'Light theme':'Dark theme'}
+function menu(show){
+ if(small.matches){document.body.classList.toggle('open',show);$('.page').inert=show}
+ else document.body.classList.toggle('fold',!show);
+ document.body.classList.toggle('locked',dialog.open||document.body.classList.contains('open'));
+ $('.crumb button').setAttribute('aria-expanded',String(show));
+ if(show){reveal();if(small.matches)$('.mobile').focus()}
+}
+function resize(){document.body.classList.remove('open','fold');$('.page').inert=false;menu(!small.matches)}
+small.addEventListener('change',resize);
+function reveal(){
+ const active=$('.lesson[aria-current]');
+ if(!active)return;
+ if(active.offsetTop<outline.offsetTop+outline.scrollTop||active.offsetTop+active.offsetHeight>outline.offsetTop+outline.scrollTop+outline.clientHeight)
+ outline.scrollTop=active.offsetTop-outline.offsetTop-65
+}
+function navigation(){
+ outline.innerHTML=groups.map((g,j)=>`<div class="group"><button class="groupHead" data-do="group" aria-expanded="true">${g}${icon('down')}</button><div class="links">${data.slice(j*4,j*4+4).map((l,i)=>`<a href="#lesson-${j*4+i+1}" class="lesson" data-index="${j*4+i}"><span class="dot"></span>${esc(l.title)}</a>`).join('')}</div></div>`).join('');
+}
+function update(){
+ $('#bar').value=completed.size;
+ $('#progressText').textContent=completed.size+' / '+data.length+' lessons';
+ $$('.lesson').forEach((a,i)=>{
+  if(i===current){
+   a.setAttribute('aria-current','page');a.closest('.group').classList.remove('collapsed');a.closest('.group').querySelector('button').setAttribute('aria-expanded','true')
+  }else a.removeAttribute('aria-current');
+  const dot=a.firstElementChild;
+  dot.classList.toggle('done',completed.has(i));dot.innerHTML=completed.has(i)?icon('check'):'';
+  a.setAttribute('aria-label',`Lesson ${i+1}, ${data[i].title}${completed.has(i)?', complete':''}`)
+ });
+ const done=completed.has(current);
+ $('#complete').innerHTML=icon('check')+(done?'Completed':'Mark complete');
+ $('#complete').className=done?'secondary pass':'action';
+ $('#complete').setAttribute('aria-pressed',String(done));$('#complete').title=done?'Mark incomplete':'Mark lesson complete';
+ const next=$('#next');
+ if(next)next.className=done?'action':'secondary';
+ $('#finish').innerHTML=completed.size===data.length?'<div class="finished"><h3>All 16 lessons complete!</h3><p>Keep your playlist CLI as a starting point. Try adding a title search, then test it with an empty playlist.</p></div>':current===15?'<button class="link" data-do="unfinished">Go to first unfinished lesson '+icon('arrow')+'</button>':''
+}
+function highlight(src){
+ const rx=/(\/\/[^\n]*|"(?:\\.|[^"\\])*"|'[^'\n]'|\b(?:fn|mut|let|use|struct|enum|trait|impl|for|in|match|if|else|pub|mod|return|continue|break|while|loop|true|false|self|as|static)\b|\b[0-9][\w]*|\b\w+!|\b[A-Z]\w*|\b(?:u32|u64|i32|bool|str|usize)\b|\b\w+(?=\())/g;
+ return src.split(rx).map((t,i)=>{
+ if(i%2===0)return esc(t);
+ let cls=t.startsWith('//')?'note':/^["']/.test(t)?'str':t.endsWith('!')?'macro':/^\d/.test(t)?'num':/^(fn|mut|let|use|struct|enum|trait|impl|for|in|match|if|else|pub|mod|return|continue|break|while|loop|true|false|self|as|static)$/.test(t)?'kw':'func';
+ return '<span class="'+cls+'">'+esc(t)+'</span>'
+ }).join('')
+}
+let codes=[];
+function block(src,out='',name='src/main.rs',rs=true){
+ const id=codes.push(src)-1;
+ const body=rs?highlight(src).split('\n').map((line,i)=>'<i class="ln" aria-hidden="true">'+(i+1)+'</i>'+line).join('\n'):esc(src);
+ return `<div class="codebox"><div class="codebar"><span class="file">${icon(rs?'file':'terminal')}${esc(name)}</span><div class="codeButtons">${rs?`<button data-do="download" data-id="${id}" aria-label="Download Rust source" title="Download Rust source">${icon('save')}<span class="saveLabel">.rs</span></button>`:''}<button data-do="copy" data-id="${id}">${icon('copy')}Copy</button></div></div><pre tabindex="0"><code>${body}</code></pre>${out?`<div class="output"><div class="outputTop"><span>${icon('terminal')}Expected output</span></div><pre>${esc(out)}</pre></div>`:''}</div>`
+}
+function demo(){
+ return `<section class="activity"><h2>${icon('music')}Playlist preview</h2><p>Edit the sample lines to test the parsing rules. This browser exercise simulates the project in JavaScript.</p><label for="playlist">Title and duration in seconds</label><textarea id="playlist" rows="4" spellcheck="false">Echo|95
+Bad row
+Glow|187</textarea><div class="outputPreview"><strong>Preview</strong><pre id="live" aria-live="polite"></pre></div></section>`
+}
+function preview(){
+ let msgs=[],tracks=[],total=0;
+ $('#playlist').value.split('\n').forEach((s,i)=>{
+  if(!s.trim())return;
+  const k=s.indexOf('|'), title=s.slice(0,k).trim(), raw=s.slice(k+1).trim(),n=Number(raw);
+  let error=k<0?'missing |':!title?'empty title':!/^\+?\d+$/.test(raw)||n>4294967295?'invalid duration':!n?'zero duration':'';
+  if(error)msgs.push('Line '+(i+1)+': '+error);
+  else {tracks.push(stamp(n)+'  '+title);total+=n}
+ });
+ function stamp(n){return Math.floor(n/60)+':'+pad(n%60)}
+ $('#live').textContent=[...msgs,...tracks,tracks.length+' tracks • '+stamp(total)].join('\n')
+}
+function render(){
+ const l=data[current];codes=[];
+ if(small.matches)menu(false);
+ document.title=l.title+' · Rust Workshop';
+ $('#chapter').textContent=groups[Math.floor(current/4)];
+ main.innerHTML=`<div class="hero"><div class="heroText"><div class="meta"><b>Lesson ${pad(current+1)}</b><i></i><span>${icon('clock')}${l.min} min</span></div><h1 class="${l.title.length>15?'long':''}">${esc(l.title)}</h1><p>${esc(l.desc)}</p></div>${$('#art').innerHTML}</div>
+ <section><h2>${esc(l.head)}</h2><p>${fmt(l.intro)}</p>${block(l.code,l.out)}
+ <div class="setupLine"><button class="link" data-do="setup">${icon('terminal')}Run this on Windows${icon('right')}</button><a href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=${encodeURIComponent(l.code)}" target="_blank" rel="noopener noreferrer" title="Open this example in the online Rust Playground">Try in Rust Playground ${icon("upright")}</a></div></section>
+ <section><h2>How it works</h2><dl class="explain">${l.points.map(([k,v])=>`<div><dt>${fmt(k)}</dt><dd>${fmt(v)}</dd></div>`).join('')}</dl></section>
+ ${current===15?demo():''}
+ <section class="activity"><h2>${icon('code')}Fill in the blank</h2><p>${fmt(l.task)}</p><pre class="gap" tabindex="0"><code>${l.gap.split('___').map(highlight).join('<span class="blank">___</span>')}</code></pre>
+ <form id="practice"><input class="answer" aria-label="Missing Rust code" autocomplete="off" placeholder="Your answer" spellcheck="false" autocapitalize="off" maxlength="80" required><button class="action">Check</button><button class="link hintBtn" type="button" data-do="hint">Hint</button></form><div role="status" id="gapFeedback" class="feedback"></div></section>
+ <section class="divided"><h2>${icon('edit')}${current===15?'Test your project':'Your turn'}</h2><p>${fmt(l.challenge)}</p><details><summary>View solution</summary>${block(l.solution,l.result,current===15?'Append to main.rs':'src/main.rs')}</details></section>
+ <section class="activity"><h2>${icon('quiz')}Knowledge check</h2><p>${fmt(l.q)}</p><div class="choices">${l.options.map((s,i)=>`<button class="choice" data-do="quiz" data-id="${i}"><span>${'ABC'[i]}</span>${esc(s)}</button>`).join('')}</div><div class="feedback" id="quizFeedback" role="status"></div></section>
+ <div class="foot divided">${current>0?`<button class="link" data-do="prev">${icon('back')}Previous lesson</button>`:'<span></span>'}<div><button id="complete" data-do="complete"></button>${current<15?`<button id="next" data-do="next">Next lesson${icon('arrow')}</button>`:''}</div></div><div id="finish"></div>`;
+ $('#practice').onsubmit=e=>{e.preventDefault();evaluate()};
+ if(solved.has(current)){$('.answer').value=l.answers[0];evaluate()}
+ if(checks.has(current))quiz(l.correct);
+ if(current===15){$('#playlist').oninput=preview;preview()}
+ update();reveal();window.scrollTo(0,0);save()
+}
+function feedback(id,status,msg){const el=$(id);el.className='feedback '+status;el.textContent=msg}
+function evaluate(){
+ const inp=$('.answer'),l=data[current];
+ const ok=l.answers.includes(inp.value.trim().replace(/&\s+(mut|self)/g,'&$1'));
+ inp.setAttribute('aria-invalid',String(!ok));
+ if(ok){solved.add(current);save();feedback('#gapFeedback','pass','Correct! '+l.gap.split('\n').find(t=>t.includes('___')).replace('___',l.answers[0]).trim())}
+ else feedback('#gapFeedback','fail','Try again. '+l.hint)
+}
+function quiz(i){
+ const l=data[current],ok=i===l.correct;
+ $$('.choice').forEach((e,k)=>{e.className='choice'+(i===k?(ok?' pass':' fail'):'');e.setAttribute('aria-pressed',String(i===k))});
+ if(ok){checks.add(current);save()}
+ feedback('#quizFeedback',ok?'pass':'fail',(ok?'Correct! ':'Try another answer. ')+l.why)
+}
+function popup(title,body){
+ $('#dialogTitle').textContent=title;$('#dialogBody').innerHTML=body;
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;document.body.classList.add('locked')
+}
+function setup(){
+ codes.length=2;
+ popup('Run Rust on Windows',`<p>For a quick start, select <strong>Try in Rust Playground</strong> below a lesson’s example, then select <strong>Run</strong> on the website. This opens the sample code online. For a local project, follow the steps below.</p><p>You can read all lessons and check answers offline. Running the Rust examples in PowerShell requires Rust, Cargo, and a Windows linker.</p>
+ <h3>1. Check your tools</h3>
+ ${block('rustc --version\ncargo --version','','PowerShell',false)}
+ <p>If either command is missing, use the <a href="https://rust-lang.org/tools/install/" target="_blank" rel="noopener">Rust installer</a>. Reopen PowerShell after installation.</p>
+ <h3>2. Create one practice project</h3>
+ <p>Run these commands once. If you already have the folder, open it and skip the creation step.</p>
+ ${block('Set-Location $HOME\ncargo new rust_workshop --edition 2024\nSet-Location rust_workshop\nnotepad .\\src\\main.rs','','PowerShell',false)}
+ <p>Use a fresh project. Replace the contents of <code>src/main.rs</code> with a lesson’s full example and save. Keep your own work in a separate file before starting the next lesson. The final test solution is appended to the project.</p>
+ <h3>3. Check and run</h3>
+ <p>From the folder containing <code>Cargo.toml</code>, run these commands. When you return later, first use <code>Set-Location "$HOME\\rust_workshop"</code>.</p>
+ ${block('cargo check\ncargo run','','PowerShell',false)}
+ <p><code>cargo check</code> checks these examples without producing an executable. <code>cargo run</code> builds and runs one. Compare the program’s output with the lesson, ignoring Cargo’s build messages.</p>
+ <h3>If Windows can’t find link.exe</h3>
+ <p>For the MSVC toolchain, use Visual Studio Installer to install or modify Visual Studio or its Build Tools. Select <strong>Desktop development with C++</strong> and include the MSVC x64/x86 build tools and a Windows SDK. Reopen PowerShell and try <code>cargo run</code> again. See the <a href="https://rust-lang.github.io/rustup/installation/windows-msvc.html" target="_blank" rel="noopener">official Rust Windows prerequisites</a>.</p>
+ <p>Until then, use <code>cargo check</code> or try the <a href="https://play.rust-lang.org/" target="_blank" rel="noopener">online Rust Playground</a> with edition 2024. Copy only the sample code there. Online links need an internet connection.</p>`)
+}
+function reference(){
+ codes.length=2;
+ popup('Rust cheat sheet',`<h3>Project commands</h3>${block('cargo check     # Check types and borrowing\ncargo run       # Build and run\ncargo test      # Run tests\ncargo fmt       # Format source files\ncargo clippy    # Look for common mistakes\ncargo run -- playlist.txt','','PowerShell',false)}
+ <h3>Quick syntax guide</h3>${[
+ ['let mut n = 0;','Create a mutable binding.'],['fn inc(n: u32) -> u32 { n + 1 }','Return the last expression.'],['String','Own growable UTF-8 text.'],['&str','Borrow a view into UTF-8 text.'],['&T / &mut T','Borrow for reading or exclusive access.'],['vec![1, 2, 3]','Build a growable collection.'],['Some(x) / None','Represent presence or absence.'],['Ok(x) / Err(e)','Represent success or failure.'],['value?','Extract success or propagate failure.'],['|x| x * 2','Define a closure that doubles its input.'],['assert_eq!(a, b);','Fail a test if the values differ.']].map(([k,v])=>'<p><code>'+esc(k)+'</code> '+v+'</p>').join('')}
+ <h3>When the compiler complains</h3>
+ <p>Read the first error and the underlined line. Check the expected type, who owns each value, and which borrows overlap. Run <code>rustc --explain E0382</code> for a worked example of a move error.</p>
+ <h3>More resources</h3>
+ <p><a href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener">The Rust Programming Language</a> · <a href="https://doc.rust-lang.org/std/" target="_blank" rel="noopener">Standard library</a> · <a href="https://doc.rust-lang.org/rust-by-example/" target="_blank" rel="noopener">Rust by Example</a></p>
+ <h3>Using this course</h3><p>Press <strong>Ctrl + K</strong> to find a lesson. Mark lessons complete at your own pace. Progress, correct answers, and the theme are saved in this browser when local file storage is available. Moving the HTML file or changing browsers can start a fresh record.</p>`)
+}
+function search(){
+ popup('Find a lesson','<input id="search" type="search" placeholder="Search topics, code or lesson numbers" aria-label="Search lessons"><div id="results"></div>');
+ const inp=$('#search');inp.focus();
+ inp.oninput=()=>{
+  const q=inp.value.toLowerCase().trim();
+  $('#results').innerHTML=data.map((l,i)=>[pad(i+1),groups[Math.floor(i/4)],l.title,l.desc,l.code,l.points,l.challenge].join(' ').toLowerCase().includes(q)?`<button class="result" data-do="jump" data-id="${i}"><span>${pad(i+1)}</span>${esc(l.title)}</button>`:'').join('')||'<p>No matches. Try “borrow” or “loop”.</p>'
+ };
+ inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('.result')?.click()}};inp.oninput()
+}
+dialog.addEventListener('close',()=>document.body.classList.toggle('locked',document.body.classList.contains('open')));
+dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});
+async function copy(btn,src){
+ let ok=false;
+ try{await navigator.clipboard.writeText(src);ok=true}catch{
+  const temp=document.createElement('textarea');temp.value=src;temp.style.cssText='position:fixed;opacity:0;top:0;left:0';(dialog.open?dialog:document.body).append(temp);temp.select();
+  try{ok=document.execCommand('copy')}catch{}
+  temp.remove();btn.focus()
+ }
+ if(!ok){const range=document.createRange();range.selectNodeContents(btn.closest('.codebox').querySelector('pre'));getSelection().removeAllRanges();getSelection().addRange(range)}
+ btn.innerHTML=ok?icon('check')+'Copied':'Press Ctrl+C';setTimeout(()=>btn.innerHTML=icon('copy')+'Copy',1800)
+}
+function download(id){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([codes[id]],{type:'text/plain;charset=utf-8'}));
+ a.download='lesson_'+pad(current+1)+(id===0?'_example':current===15?'_tests':'_solution')+'.rs';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function jump(n){
+ if(dialog.open)dialog.close();
+ if(n<0||n>=data.length)return;
+ const hash='#lesson-'+(n+1);
+ if(location.hash===hash){if(small.matches)menu(false);main.focus({preventScroll:true});window.scrollTo(0,0)}
+ else location.hash=hash
+}
+document.addEventListener('click',e=>{
+ const link=e.target.closest('.lesson');
+ if(link&&!e.ctrlKey&&!e.metaKey){e.preventDefault();jump(+link.dataset.index);return}
+ const b=e.target.closest('button');if(!b)return;
+ const id=+b.dataset.id;
+ switch(b.dataset.do){
+ case 'group':b.setAttribute('aria-expanded',String(!b.parentElement.classList.toggle('collapsed')));break;
+ case 'menu':menu(small.matches?!document.body.classList.contains('open'):document.body.classList.contains('fold'));break;
+ case 'theme':dark=!dark;setTheme();save();break;
+ case 'setup':setup();break;
+ case 'reference':reference();break;
+ case 'close':dialog.close();break;
+ case 'search':search();break;
+ case 'copy':copy(b,codes[id]);break;
+ case 'download':download(id);break;
+ case 'hint':feedback('#gapFeedback','hint',data[current].hint);break;
+ case 'quiz':quiz(id);break;
+ case 'complete':
+ if(completed.has(current))completed.delete(current);else completed.add(current);
+ update();save();break;
+ case 'prev':jump(current-1);break;
+ case 'next':jump(current+1);break;
+ case 'jump':jump(id);break;
+ case 'unfinished':jump(data.findIndex((_,i)=>!completed.has(i)));break
+ }
+});
+$('#scrim').onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search()}
+ if(e.key==='Escape'&&!dialog.open&&small.matches){menu(false);$('.crumb button').focus()}
+});
+function readHash(){
+ const match=location.hash.match(/^#lesson-(\d+)$/);
+ const n=match?Number(match[1])-1:saved.current;
+ current=Number.isInteger(n)&&data[n]?n:0;render()
+}
+window.addEventListener('hashchange',()=>{if(location.hash==='#main')return;readHash();main.focus({preventScroll:true})});
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+navigation();setTheme();resize();readHash();
+
+</script>
+</body></html>
